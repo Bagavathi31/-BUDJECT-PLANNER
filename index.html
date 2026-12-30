@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Budget Planner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>💰 Budget Planner</h1>
+        <p>Manage Your Money Smartly</p>
+    </header>
+
+    <!-- Dashboard -->
+
+    <section class="dashboard">
+
+        <div class="card">
+            <h3>Total Income</h3>
+            <h2 id="income">₹0</h2>
+        </div>
+
+        <div class="card">
+            <h3>Total Expenses</h3>
+            <h2 id="expense">₹0</h2>
+        </div>
+
+        <div class="card">
+            <h3>Remaining Balance</h3>
+            <h2 id="balance">₹0</h2>
+        </div>
+
+    </section>
+
+    <!-- Add Transaction -->
+
+    <section class="form-section">
+
+        <h2>Add Transaction</h2>
+
+        <form id="budgetForm">
+
+            <input type="text"
+                   id="description"
+                   placeholder="Enter Description"
+                   required>
+
+            <input type="number"
+                   id="amount"
+                   placeholder="Enter Amount"
+                   min="0.01"
+                   step="0.01"
+                   required>
+
+            <select id="type">
+                <option value="income">Income</option>
+                <option value="expense">Expense</option>
+            </select>
+
+            <select id="category">
+                <option value="Food">Food</option>
+                <option value="Travel">Travel</option>
+                <option value="Education">Education</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Bills">Bills</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <input type="date" id="date" required>
+
+            <button type="submit">Add Transaction</button>
+
+        </form>
+
+    </section>
+
+    <!-- Monthly Budget -->
+
+    <section class="budget-section">
+
+        <h2>Monthly Budget</h2>
+
+        <input type="number"
+               id="monthlyBudget"
+               placeholder="Enter Monthly Budget"
+               min="0">
+
+        <button onclick="setBudget()">Set Budget</button>
+
+        <h3 id="budgetStatus">Budget not set</h3>
+
+        <div class="progress">
+            <div id="progressBar"></div>
+        </div>
+
+    </section>
+
+    <!-- Transaction History -->
+
+    <section class="history">
+
+        <h2>Transaction History</h2>
+
+        <input type="text"
+               id="search"
+               placeholder="Search Transaction">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Description</th>
+                    <th>Amount</th>
+                    <th>Type</th>
+                    <th>Category</th>
+                    <th>Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="transactionList"></tbody>
+
+        </table>
+
+    </section>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
