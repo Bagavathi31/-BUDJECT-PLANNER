@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Plan a monthly budget in envelopes and track spending against it.">
+  <title>Budget Planner</title>
+  <link rel="icon" href="./assets/icons/favicon.svg">
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/responsive.css">
+  <script type="module" src="./js/app.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Budget Planner</h1>
+    <nav aria-label="Screens">
+      <a href="#plan">Plan board</a>
+      <a href="#setup">Setup</a>
+      <a href="#history">History</a>
+    </nav>
+  </header>
+  <main>
+    <div class="month">
+      <button id="prev" aria-label="Previous month">‹</button>
+      <label>Month <input type="month" id="month" required></label>
+      <button id="next" aria-label="Next month">›</button>
+    </div>
+    <p id="message" role="status"></p>
+
+    <section id="setup">
+      <h2>Set up this month</h2>
+      <form id="setup-form" class="panel">
+        <label>Monthly income (₹) <input name="income" type="number" min="1" step="0.01" required></label>
+        <label>Savings target (%) <input name="savings" type="number" min="0" max="70" value="20" required></label>
+        <label class="check"><input name="split" type="checkbox" checked> Split automatically (needs, 30% wants, savings)</label>
+        <button class="primary">Save month</button>
+        <button type="button" id="copy">Copy last month’s plan</button>
+      </form>
+    </section>
+
+    <section id="plan">
+      <h2>Plan board</h2>
+      <div id="empty" class="panel">
+        <p>No budget for this month yet.</p>
+        <a class="button primary" href="#setup">Create your first month</a>
+      </div>
+      <div id="board">
+        <dl id="summary"></dl>
+        <p id="allocation"></p>
+        <button id="add" class="primary">Add envelope</button>
+        <div id="envelopes"></div>
+        <h3>Planned vs spent</h3>
+        <div id="chart"></div>
+      </div>
+    </section>
+
+    <section id="history">
+      <h2>History</h2>
+      <div id="history-list" class="scroll"></div>
+    </section>
+  </main>
+  <footer><p>Your data stays in this browser.</p></footer>
+
+  <dialog id="envelope-dialog" aria-label="Envelope">
+    <form id="envelope-form">
+      <h2>Envelope</h2>
+      <label>Name <input name="name" maxlength="30" required></label>
+      <label>Planned amount (₹) <input name="planned" type="number" min="0" step="0.01" required></label>
+      <label>Or percent of income <input name="percent" type="number" min="0" step="0.01"></label>
+      <label>Category <select name="category"><option value="">None</option><option>Needs</option><option>Wants</option><option>Savings</option><option>Debt</option></select></label>
+      <label>Notes <input name="notes" maxlength="100"></label>
+      <label class="check"><input name="priority" type="checkbox"> Priority</label>
+      <label class="check"><input name="carryOver" type="checkbox"> Carry unspent money to next month</label>
+      <button class="primary">Save envelope</button>
+      <button type="button" data-close>Cancel</button>
+    </form>
+  </dialog>
+
+  <dialog id="spend-dialog" aria-label="Spending">
+    <form id="spend-form">
+      <h2 id="spend-title">Spending</h2>
+      <label>Amount (₹) <input name="amount" type="number" min="0.01" step="0.01" required></label>
+      <label>Date <input name="date" type="date" required></label>
+      <label>Note <input name="note" maxlength="60"></label>
+      <button class="primary">Record spend</button>
+      <button type="button" data-close>Close</button>
+      <ul id="spend-list"></ul>
+    </form>
+  </dialog>
+</body>
+</html>
